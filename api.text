@@ -1,0 +1,45 @@
+app.use(express.json()) 
+const notes=[]
+
+//post mapping is used to send the data over the database 
+app.post('/notes',(req,res)=>{
+// console.log("notes is created",req.body)
+notes.push(req.body)
+console.log(req.body)
+res.status(201).json({
+    message:"notes created",
+    notes:notes
+})
+})
+
+
+//fetch the data from the database 
+app.get('/notes',(req,res)=>{
+    res.status(200).json({
+        message:"data created",
+        notes:notes
+    })
+})
+
+//delete the data from the database 
+app.delete('/notes/:index',(req,res)=>{
+    const index=req.params.index;
+    delete notes[index]
+    res.status(200).json({
+        "message":"notes deleted",
+        notes:notes
+    })
+})
+
+//update the data or notes in the database 
+app.patch("/notes/:index",(req,res)=>{
+    const index=req.params.index;
+    const discription=req.body.discription;
+   
+    notes[index].discription=discription
+    
+res.status(201).json({
+    message:"data is updated",
+    notes:notes
+})
+})
